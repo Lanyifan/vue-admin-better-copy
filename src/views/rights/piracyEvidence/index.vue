@@ -1,6 +1,10 @@
 <template>
   <div :class="['piracy-evidence-container', { 'is-standalone': isStandalone }]">
-    <vab-page-header description="关于付费版本被盗版、被抄袭，以及一次不得不公开的维权" :icon="['fas', 'shield-alt']" title="盗版取证" />
+    <vab-page-header
+      description="关于付费版本被盗版、被抄袭，以及一次不得不公开的维权"
+      :icon="['fas', 'shield-alt']"
+      title="盗版取证"
+    />
 
     <div class="stat-grid">
       <el-card v-for="(item, index) in statList" :key="index" class="stat-card" shadow="never">
@@ -53,9 +57,7 @@
         <el-descriptions-item label="软件著作权">已使用我方代码申请并获通过</el-descriptions-item>
         <el-descriptions-item label="沟通结果">知情但拒不承认；仅爱尔眼科作出回复</el-descriptions-item>
         <el-descriptions-item label="后续侵权">未经同意，在自有网站公开破解教程与授权接口</el-descriptions-item>
-        <el-descriptions-item label="盗版使用方">
-          未向我方付过任何费用，为向医院自圆其说，以上家公司的购买记录主张"已购买"，并反过来指控我方造谣
-        </el-descriptions-item>
+        <el-descriptions-item label="盗版使用方">未向我方付过任何费用，为向医院自圆其说，以上家公司的购买记录主张"已购买"，并反过来指控我方造谣</el-descriptions-item>
         <el-descriptions-item label="证据留存">已保留大量未公开证据，防止对方反诉诬陷</el-descriptions-item>
       </el-descriptions>
     </el-card>

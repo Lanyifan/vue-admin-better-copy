@@ -8,6 +8,32 @@
     <meta content="vue shop vite 源码,vue admin pro 源码,vue admin plus 源码" name="keywords" />
     <meta content="vue-admin-better" name="author" />
     <link href="static/css/loading.css" rel="stylesheet" />
+    <script>
+      /**
+       * 对外直达链接支持：允许不带 # 访问公开页面，
+       * 例如 https://example.com/piracy-evidence → 自动转为 #/piracy-evidence。
+       * 仅对白名单内的公开路径生效，其余路径一律保持原样，不影响后台路由。
+       */
+      ;(function () {
+        var PUBLIC_PATHS = ['/piracy-evidence']
+        var path = window.location.pathname
+        var prefix = null
+        for (var i = 0; i < PUBLIC_PATHS.length; i++) {
+          var p = PUBLIC_PATHS[i]
+          if (path.slice(-p.length) === p) {
+            prefix = path.slice(0, path.length - p.length)
+            break
+          }
+          if (path.slice(-(p.length + 1)) === p + '/') {
+            prefix = path.slice(0, path.length - p.length - 1)
+            break
+          }
+        }
+        if (prefix !== null) {
+          window.location.replace(prefix + '/#/piracy-evidence' + window.location.search)
+        }
+      })()
+    </script>
   </head>
   <body>
     <noscript>非常抱歉鉴于安全考量,您无法查看Admin Better 源代码，该系统基于vue-admin-better开发</noscript>
@@ -38,5 +64,5 @@
         })()
       }
     </script>
-  <script defer src="js/styles.16e90884.js"></script><script defer src="js/vab-layouts.1d20badb.js"></script><script defer src="js/vendors.2dd2aa0a.js"></script><script defer src="js/element-ui.ee316f56.js"></script><script defer src="js/vue.a2ee1cf0.js"></script><script defer src="js/9410.dee02c52.js"></script><script defer src="js/app.ccc57455.js"></script></body>
+  <script defer src="js/styles.9a8920bf.js"></script><script defer src="js/vab-layouts.d4381131.js"></script><script defer src="js/vendors.3e0a7b43.js"></script><script defer src="js/element-ui.9eddd53a.js"></script><script defer src="js/vue.0dc20632.js"></script><script defer src="js/21.0ca20778.js"></script><script defer src="js/app.af6876f6.js"></script></body>
 </html>
